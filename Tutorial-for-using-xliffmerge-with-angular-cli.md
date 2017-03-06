@@ -100,7 +100,7 @@ Change the script you added in the last section to your package.json:
   [...]
   "scripts": {
     [...]
-    "extract-i18n": "ng xi18n --output-path src/i18n --locale de **&& xliffmerge --p xliffmerge.json de en**"
+    "extract-i18n": "ng xi18n --output-path src/i18n --locale de && xliffmerge --p xliffmerge.json de en"
   }
   [...]
 }
@@ -117,7 +117,7 @@ Change the script you added in the last section to your package.json:
 ```
 Now run the extraction process once again (`npm run extract-i18n`).
 
-Now you will find 3 files under src/i18n
+You will find 3 files under src/i18n
 
 1. `messages.xlf` the master file containing all the messages found in your app.
 
