@@ -34,7 +34,8 @@ Our `src/app/app.component.html now looks like this:
 
 Try running it (`ng serve` or `npm run start`, then open `http:\\localhost:4200` in a browser), fix the test cases, if you want (they test for 'app works!' and will fail after the change).
 
-It look like
+It looks like
+
 <pre>
 <h1>Meine erste I18N-Anwendung</h1>
 <p>Anwendung läuft!</p>
