@@ -1,5 +1,9 @@
 # WORK IN PROGRESS
-Just started writing, will delete this lines when finished.
+Just started writing, will delete these lines when finished.
+
+This tutorial shows in a few step, how to use `xliffmerge` in an Angular App, which is generated with `angular-cli`.
+
+It shows the basic workflow for preparing an application for translation, translating it, running it, changing it, translating it again, running it again...
 
 ## Start a new project
 If you haven't done it at all, install `angular-cli` globally:
@@ -12,11 +16,14 @@ Then you can create a new project:
 
 `cd sampleapp`
 
-## Change the app, so that it uses some texts that need translations
+## Prepare the app for translations
 For this tutorial we assume, that your preferred language is not English, but something else, e.g. German.
-So what you want to write your application in German and translate it to English later.
+So you want to write your application in German and translate it to English later.
+This is not a hard requirement, of course you can use English as the default.
+I just decided to do it this way, because it is the way I do it.
 
-So as a first step we change our application to German and additionally mark all text, that needs translation, with an i18n-Attribute (for details have a look at the Angular Cookbook about Internationalization).
+So as a first step we change our application to German and additionally mark all text, that needs translation, with an `i18n`-Attribute.
+For details have a look at the [Angular Cookbook about Internationalization](https://angular.io/docs/ts/latest/cookbook/i18n.html).
 
 Our application.html now looks like this:
 
@@ -30,14 +37,15 @@ Our application.html now looks like this:
 Try running it (`ng serve` or `npm run start`), fix the test cases, if you want (they test for 'app works!' and will fail after the change). 
 
 ## Generate a messages.xlf file
-After the changes made, the application now contains some i18n marked stuff and so you can extract this stuff for translation.
+After the initial changes are made, the application now contains some i18n marked stuff and so you can extract this stuff for translation.
+
 angular-cli has a task for this (since 1.0.0-rc-0, i guess), so you can just type
 
 `ng xi18n --output-path src/i18n --locale de`
 
 Instead of typing, it is better to add a script to your package.json, that does it for you.
 Then you don't have to remember the command to type.
-So just add the following to your package.json scripts section:
+So just add the following to your `package.json` scripts section:
 
 ```
 {
@@ -50,7 +58,7 @@ So just add the following to your package.json scripts section:
 }
 ```
 
-and then you can type
+Then you can type
 
 `npm run extract-i18n`
 
@@ -62,7 +70,8 @@ Some words about the parameters used in the command.
 It is supported starting with Angular 4. 
 In prior versions it is ignored and the generator always assumes your templates are written in English.
 
-Now you will find a file `src/i18n/messages.xlf`. If you open it with an editor, you will see, that it is an XML file containing
+After running the command you will find a newly generated file `src/i18n/messages.xlf`.
+If you open it with a text editor, you will see, that it is an XML file containing
 
 ```xml
 ...
@@ -77,11 +86,13 @@ Now you will find a file `src/i18n/messages.xlf`. If you open it with an editor,
 ...
 ```
 
-In the next step you have to create a copy of this file for every language, you want to support, and you have to translate it.
+In the next step you have to
+* create a copy of this file for every language, you want to support
+* translate it.
 
 This is, where xliffmerge comes into play.
 
-## Generate language files
+## Generate language specific files
 Change the script you added in the last section to your package.json:
 
 ```
@@ -89,7 +100,7 @@ Change the script you added in the last section to your package.json:
   [...]
   "scripts": {
     [...]
-    "extract-i18n": "ng xi18n --output-path src/i18n --locale de && xliffmerge --p xliffmerge.json de en"
+    "extract-i18n": "ng xi18n --output-path src/i18n --locale de **&& xliffmerge --p xliffmerge.json de en**"
   }
   [...]
 }
