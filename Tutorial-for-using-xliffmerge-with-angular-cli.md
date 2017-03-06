@@ -107,9 +107,12 @@ Change the script you added in the last section to your package.json:
 Now run the extraction process once again (`npm run extract-i18n`).
 
 Now you will find 3 files under src/i18n
-1. messages.xlf the master file containing all the messages found in your app.
-2. messages.de.xlf the German version
-3. messages.en.xlf the (up to now untranslated) English version.
+
+1. `messages.xlf` the master file containing all the messages found in your app.
+
+2. `messages.de.xlf` the German version
+
+3. `messages.en.xlf` the (up to now untranslated) English version.
 
 If you open the files with a text editor, you will see
 * messages.xlf is, what angular created for you, the `<target/>` elements are empty (no translation), the attribute `sourceLanguage="de"` was corrected by xliffmerge.
@@ -135,5 +138,95 @@ If you open the files with a text editor, you will see
 ...
 ```
 * messages.en.xlf is nearly the same, but the target-language is set to "en" and all `<target>` elements have an attribute `state="new"`. This marks the fact, that you have to translate it by your own.
+
+## Translate your messages files
+You have to translate `messages.en.xlf` by yourself.
+Use a translation tool, if you want.
+At the end, you just replace the target elements with the translated version and you change the state attribute to `state="translated"`.
+
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="de" target-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="18c6a843a0bb6b8756fad2802e65443e7d316409" datatype="html">
+        <source>Meine erste I18N-Anwendung</source>
+        <target state="translated">My first I18N application</target>
+      </trans-unit>
+      <trans-unit id="6ef3aa3d7b8cfb612bc43a6166ec9b64e442a8c2" datatype="html">
+        <source>Anwendung läuft!</source>
+        <target state="translated">app works!</target>
+      </trans-unit>
+...
+```
+Do not forget to put the translated files under configuration management, they should all be considered as source files.
  
 ## Run your English version of the app
+Add the following script to your `package.json`
+```
+{
+  [...]
+  "scripts": {
+    [...]
+    "extract-i18n": ...
+    "start-en": "ng serve --aot --i18n-file=src/i18n/messages.en.xlf --locale=en --i18n-format=xlf"
+  }
+  [...]
+}
+```
+
+Run
+
+`np run start-en`
+
+You now will see the English version of your app.
+
+## Change your app and do it again
+In the next steps you will add new features to your app and add some new messages.
+
+For example change application.html to
+```html
+...
+<h1 i18n>Meine erste I18N-Anwendung</h1>
+<p i18n>Anwendung läuft!</p>
+<p i18n="Beschreibung der Anwendung">Diese Anwendung ist eine reine Demonstration und hat keine wirklich nutzbare Funktion.</p>
+...
+```
+We just added another paragraph.
+We used a description value for the i18n attribute.
+
+Now reextract the messages.xlf:
+
+`npm run extract-i18n`
+
+Have a look at the newly generated xlf files (if they are under version control, you can directly look at the changes done), especially the English one:
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="de" target-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="18c6a843a0bb6b8756fad2802e65443e7d316409" datatype="html">
+        <source>Meine erste I18N-Anwendung</source>
+        <target state="translated">My first I18N application</target>
+      </trans-unit>
+      <trans-unit id="6ef3aa3d7b8cfb612bc43a6166ec9b64e442a8c2" datatype="html">
+        <source>Anwendung läuft!</source>
+        <target state="translated">app works!</target>
+      </trans-unit>
+      <trans-unit id="3eca4b3b78179ac893a9a7a1518f8457c8ac327a" datatype="html">
+        <source>Diese Anwendung ist eine reine Demonstration und hat keine wirklich nutzbare Funktion.</source>
+        <target state="new">Diese Anwendung ist eine reine Demonstration und hat keine wirklich nutzbare Funktion.</target>
+        <note priority="1" from="description">Beschreibung der Anwendung</note>
+      </trans-unit>
+...
+```
+
+You see
+* the old parts are just there, the already done parts of the translation are untouched.
+* the new parts contain the German original as translation value and are marked with `state="new"`
+
+In the next step you can send the file to your translator to do the work with the new parts (or you can do that by your own). If this should take some time, you can just run the application with the partly translated file, which is better than no version at all.
+
+After the translation is done, just run the new version
+
+`npm run start-en`
