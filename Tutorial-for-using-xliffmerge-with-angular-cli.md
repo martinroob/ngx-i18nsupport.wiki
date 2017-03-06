@@ -90,3 +90,26 @@ Change the script you added in the last section to your package.json:
   [...]
 }
 ```
+
+`xliffmerge.json` is a small configuration file, create it with the following content to tell xliffmerge where the files are located.
+```
+{
+  "xliffmergeOptions": {
+    "srcDir": "src/i18n",
+    "genDir": "src/i18n"
+  }
+}
+```
+Now run the extraction process once again (`npm run extract-i18n`).
+
+Now you will find 3 files under src/i18n
+1. messages.xlf the master file containing all the messages found in your app.
+2. messages.de.xlf the German version
+3. messages.en.xlf the (up to now untranslated) English version.
+
+If you open the files with a text editor, you will see
+* messages.xlf is, what angular created for you, the `<target/>` elements are empty (no translation), the attribute `sourceLanguage="de"` was corrected by xliffmerge.
+* messages.de.xlf contains a copy, but the `<target>` elements contain the same values as the source elements. There is an additional attribute `state="final"`.
+* messages.en.xlf is nearly the same, but the targetLanguage is set to "en" and all `<target>` elements have an attribute `state="new"`. This marks the fact, that you have to translate it by your own.
+ 
+## Run your English version of the app
