@@ -1,3 +1,6 @@
+# WORK IN PROGRESS
+Just started writing, will delete this lines when finished.
+
 ## Start a new project
 If you haven't done it at all, install `angular-cli` globally:
 
