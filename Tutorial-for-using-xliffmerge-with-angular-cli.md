@@ -31,5 +31,62 @@ Try running it (`ng serve` or `npm run start`), fix the test cases, if you want 
 After the changes made, the application now contains some i18n marked stuff and so you can extract this stuff for translation.
 angular-cli has a task for this (since 1.0.0-rc-0, i guess), so you can just type
 
-`ng extract`
+`ng xi18n --output-path src/i18n --locale de`
 
+Instead of typing, it is better to add a script to your package.json, that does it for you.
+Then you don't have to remember the command to type.
+So just add the following to your package.json scripts section:
+
+```
+{
+  [...]
+  "scripts": {
+    [...]
+    "extract-i18n": "ng xi18n --output-path src/i18n --locale de"
+  }
+  [...]
+}
+```
+
+and then you can type
+
+`npm run extract-i18n`
+
+Some words about the parameters used in the command.
+
+`--output-path` spefifies the path, where the generated file will be saved. We prefer to have it under `src/i18n`.
+
+`--locale` specifies the language, that is used in the templates (the default language).
+It is supported starting with Angular 4. 
+In prior versions it is ignored and the generator always assumes your templates are written in English.
+
+Now you will find a file `src/i18n/messages.xlf`. If you open it with an editor, you will see, that it is an XML file containing
+
+```xml
+      <trans-unit id="18c6a843a0bb6b8756fad2802e65443e7d316409" datatype="html">
+        <source>Meine erste I18N-Anwendung</source>
+        <target/>
+      </trans-unit>
+      <trans-unit id="6ef3aa3d7b8cfb612bc43a6166ec9b64e442a8c2" datatype="html">
+        <source>Anwendung läuft!</source>
+        <target/>
+      </trans-unit>
+```
+
+In the next step you have to create a copy of this file for every language, you want to support, and you have to translate it.
+
+This is, where xliffmerge comes into play.
+
+## Generate language files
+Change the script you added in the last section to your package.json:
+
+```
+{
+  [...]
+  "scripts": {
+    [...]
+    "extract-i18n": "ng xi18n --output-path src/i18n --locale de && xliffmerge --p xliffmerge.json de en"
+  }
+  [...]
+}
+```
