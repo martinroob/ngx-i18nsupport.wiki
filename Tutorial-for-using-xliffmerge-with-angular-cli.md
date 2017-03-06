@@ -106,7 +106,9 @@ Change the script you added in the last section to your package.json:
 }
 ```
 
-`xliffmerge.json` is a small configuration file, create it with the following content to tell xliffmerge where the files are located.
+`xliffmerge.json` is a small configuration file.
+Create it with the following content to tell `xliffmerge` where the files are located.
+(Details about the configuration options are contained in the usage section at the home page).
 ```
 {
   "xliffmergeOptions": {
@@ -121,18 +123,20 @@ You will find 3 files under src/i18n
 
 1. `messages.xlf` the master file containing all the messages found in your app.
 
-2. `messages.de.xlf` the German version
+2. `messages.de.xlf` the German version.
 
 3. `messages.en.xlf` the (up to now untranslated) English version.
 
 If you open the files with a text editor, you will see
-* messages.xlf is, what angular created for you, the `<target/>` elements are empty (no translation), the attribute `sourceLanguage="de"` was corrected by xliffmerge.
+* `messages.xlf` is the file Angular created for you.
+The `<target/>` elements are empty (no translation), the attribute `source-language="de"` was corrected by `xliffmerge`.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="de" datatype="plaintext" original="ng2.template">
+...
 ```
-* messages.de.xlf contains a copy, but the `<target>` elements contain the same values as the source elements. There is an additional attribute `state="translated"`.
+* `messages.de.xlf` contains a copy, but the `<target>` elements contain the same values as the source elements. There is an additional attribute `state="final"`.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
@@ -140,18 +144,18 @@ If you open the files with a text editor, you will see
     <body>
       <trans-unit id="18c6a843a0bb6b8756fad2802e65443e7d316409" datatype="html">
         <source>Meine erste I18N-Anwendung</source>
-        <target state="translated">Meine erste I18N-Anwendung</target>
+        <target state="final">Meine erste I18N-Anwendung</target>
       </trans-unit>
       <trans-unit id="6ef3aa3d7b8cfb612bc43a6166ec9b64e442a8c2" datatype="html">
         <source>Anwendung läuft!</source>
-        <target state="translated">Anwendung läuft!</target>
+        <target state="final">Anwendung läuft!</target>
       </trans-unit>
 ...
 ```
-* messages.en.xlf is nearly the same, but the target-language is set to "en" and all `<target>` elements have an attribute `state="new"`. This marks the fact, that you have to translate it by your own.
+* `messages.en.xlf` is nearly the same, but the `target-language` is set to `en` and all `<target>` elements have an attribute `state="new"`. This marks the fact, that you have to translate it by your own.
 
 ## Translate your messages files
-You have to translate `messages.en.xlf` by yourself.
+Next you have to translate `messages.en.xlf` by yourself.
 Use a translation tool, if you want.
 At the end, you just replace the target elements with the translated version and you change the state attribute to `state="translated"`.
 
@@ -190,12 +194,12 @@ Run
 
 `np run start-en`
 
-You now will see the English version of your app.
+You now will see the English version of your app, Congratulations!
 
 ## Change your app and do it again
-In the next steps you will add new features to your app and add some new messages.
+In the next steps you want to add new features to your app and that includes adding some new messages.
 
-For example change application.html to
+For example change `application.html` to
 ```html
 ...
 <h1 i18n>Meine erste I18N-Anwendung</h1>
@@ -206,7 +210,7 @@ For example change application.html to
 We just added another paragraph.
 We used a description value for the i18n attribute.
 
-Now reextract the messages.xlf:
+Now extract the messages.xlf once again:
 
 `npm run extract-i18n`
 
@@ -233,11 +237,12 @@ Have a look at the newly generated xlf files (if they are under version control,
 ```
 
 You see
-* the old parts are just there, the already done parts of the translation are untouched.
+* the old parts are just there, the already done parts of the translation are **untouched**.
 * the new parts contain the German original as translation value and are marked with `state="new"`
+* the description attribute is contained as a `<note>` element. Translation tool will show it to support the translator.
 
 In the next step you can send the file to your translator to do the work with the new parts (or you can do that by your own). If this should take some time, you can just run the application with the partly translated file, which is better than no version at all.
 
-After the translation is done, just run the new version
+After the translation is done, just run the new version.
 
 `npm run start-en`
