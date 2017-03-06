@@ -21,8 +21,10 @@ So as a first step we change our application to German and additionally mark all
 Our application.html now looks like this:
 
 ```html
+...
 <h1 i18n>Meine erste I18N-Anwendung</h1>
 <p i18n>Anwendung läuft!</p>
+...
 ```
 
 Try running it (`ng serve` or `npm run start`), fix the test cases, if you want (they test for 'app works!' and will fail after the change). 
@@ -63,6 +65,7 @@ In prior versions it is ignored and the generator always assumes your templates 
 Now you will find a file `src/i18n/messages.xlf`. If you open it with an editor, you will see, that it is an XML file containing
 
 ```xml
+...
       <trans-unit id="18c6a843a0bb6b8756fad2802e65443e7d316409" datatype="html">
         <source>Meine erste I18N-Anwendung</source>
         <target/>
@@ -71,6 +74,7 @@ Now you will find a file `src/i18n/messages.xlf`. If you open it with an editor,
         <source>Anwendung läuft!</source>
         <target/>
       </trans-unit>
+...
 ```
 
 In the next step you have to create a copy of this file for every language, you want to support, and you have to translate it.
@@ -109,7 +113,27 @@ Now you will find 3 files under src/i18n
 
 If you open the files with a text editor, you will see
 * messages.xlf is, what angular created for you, the `<target/>` elements are empty (no translation), the attribute `sourceLanguage="de"` was corrected by xliffmerge.
-* messages.de.xlf contains a copy, but the `<target>` elements contain the same values as the source elements. There is an additional attribute `state="final"`.
-* messages.en.xlf is nearly the same, but the targetLanguage is set to "en" and all `<target>` elements have an attribute `state="new"`. This marks the fact, that you have to translate it by your own.
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="de" datatype="plaintext" original="ng2.template">
+```
+* messages.de.xlf contains a copy, but the `<target>` elements contain the same values as the source elements. There is an additional attribute `state="translated"`.
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="de" target-language="de" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="18c6a843a0bb6b8756fad2802e65443e7d316409" datatype="html">
+        <source>Meine erste I18N-Anwendung</source>
+        <target state="translated">Meine erste I18N-Anwendung</target>
+      </trans-unit>
+      <trans-unit id="6ef3aa3d7b8cfb612bc43a6166ec9b64e442a8c2" datatype="html">
+        <source>Anwendung läuft!</source>
+        <target state="translated">Anwendung läuft!</target>
+      </trans-unit>
+...
+```
+* messages.en.xlf is nearly the same, but the target-language is set to "en" and all `<target>` elements have an attribute `state="new"`. This marks the fact, that you have to translate it by your own.
  
 ## Run your English version of the app
