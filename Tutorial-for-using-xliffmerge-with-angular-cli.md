@@ -1,6 +1,3 @@
-# WORK IN PROGRESS
-Just started writing, will delete these lines when finished.
-
 This tutorial shows in a few step, how to use `xliffmerge` in an Angular App, which is generated with `angular-cli`.
 
 It shows the basic workflow for preparing an application for translation, translating it, running it, changing it, translating it again, running it again...
@@ -307,19 +304,20 @@ You see
 In the next step you can send the file to your translator to do the work with the new parts (or you can do that by your own). If this should take some time, you can just run the application with the partly translated file, which is better than no version at all.
 
 This is the incompletely translated versions output:
-```
+<pre>
 <h1>My first I18N application</h1>
 <p>app works!</p>
 <p>Diese Anwendung ist eine reine Demonstration und hat keine wirklich nutzbare Funktion.</p>
-```
+</pre>
 
 After the translation is done, just run the new version.
 
 `npm run start-en`
 
 OK, you got it:
-```
+
+<pre>
 <h1>My first I18N application</h1>
 <p>app works!</p>
 <p>This application is just for demonstration purposes. It really has no value.</p>
-```
+</pre>
