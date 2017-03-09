@@ -1,6 +1,5 @@
 Description of the process to publish a new version
-* ensure that all test are green on your development branch
-* ensure `version.ts` contains the new version (TODO automate this)
+* ensure that all tests are green on your development branch
 * ensure `Readme.md` is up to date
 * ensure `Changelog.md` is up to date (TODO)
 * local checkin
