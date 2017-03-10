@@ -6,7 +6,7 @@ Description of the process to publish a new version
 * create new npm version
 `npm version minor -m "milestone x.y"`
 * push to github
-`git push`
+`git push --tags`
 * create pull request
 * merge pull request 
 * wait for green travis feedback
