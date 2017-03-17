@@ -40,7 +40,7 @@ You have to activate the translate feature by adding the following line to your 
 }
 ```
 
-Then yoy can just run the normal extraction (described in the [tutorial]()):
+Then you can just run the normal extraction (described in the [tutorial]()):
 ```
 npm start extract-i18n
 ```
@@ -55,6 +55,10 @@ and finally you should find a `json` file for every language (in genDir, which i
     }
 }
 ```
+
+To get translated versions, just follow the normal workflow. Send the xliff to a translator, get back the translated version, check in, rerun extraction.
+
+## Use the translation data in your code
 
 # Comparison ng i18n and ngx-translate
 
