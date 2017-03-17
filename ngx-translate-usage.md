@@ -58,8 +58,17 @@ and finally you should find a `json` file for every language (in genDir, which i
 
 To get translated versions, just follow the normal workflow. Send the xliff to a translator, get back the translated version, check in, rerun extraction.
 
+## Placeholder names
+There is one limitation concerning placeholders. If you have a look at the original template text
+`<li i18n="messages.example|ngx-translate">{{priority}}: A message from a service</li>`, this is transformed to `"{{0}}: A message from a service"`.
+
+The name of the placeholder (`priority`) is converted to `{{0}}`.
+This is due to the fact, that the names are not contained in the original extracted messages, so there is no change to get them.
+
+All Placeholder are simple numbered beginning with `0`.
+
+But is is allowed to use the same placeholder serveral times, e.g. `My name is {{givenname}} {{surname}}, just call me {{givenname}}` transforms to `My name is {{0}} {{1}}, just call me {{0}}`.
+
 ## Use the translation data in your code
-
-# Comparison ng i18n and ngx-translate
-
-TODO work in progress
+Now you have a quite normal translation file and you can just follow the usage instructions given by `ngx-translate`.
+ 
