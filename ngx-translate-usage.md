@@ -30,6 +30,31 @@ Mark the messages with `i18n="my.app.key|ngx-translate"`.
 ```
 
 ## Extract the data
+You have to activate the translate feature by adding the following line to your profile `xliffmergeconfig.ts`:
+```json
+{
+  "xliffmergeOptions": {
+    ...,
+    "supportNgxTranslate": true
+  }
+}
+```
+
+Then yoy can just run the normal extraction (described in the [tutorial]()):
+```
+npm start extract-i18n
+```
+
+and finally you should find a `json` file for every language (in genDir, which is typically `src\i18n`):
+```json
+// src/i18n/messages.en.json
+{
+    "appTitle": "Sample App Title",
+    "messages": {
+        "example": "{{0}}: A message from a service"
+    }
+}
+```
 
 # Comparison ng i18n and ngx-translate
 
