@@ -18,7 +18,7 @@ cd myapp/src/app
 ng g c NgxTranslateData
 ```
 
-Mark the messages with `i18n="my.app.key|ngx-translate"` or even simpler (starting with Angular 4) set the message id with `i18n="@@my.app.key`.
+Mark the messages with `i18n="my.app.key|ngx-translate"` or even simpler (starting with Angular 4.0 and xliffmerge 0.4.0) set the message id with `i18n="@@my.app.key`.
 ```html
 <!-- ngx-translate-data.component.html -->
 <h1>Data used with ngx-translate</h1>
