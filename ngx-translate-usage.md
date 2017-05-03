@@ -18,7 +18,7 @@ cd myapp/src/app
 ng g c NgxTranslateData
 ```
 
-Mark the messages with `i18n="my.app.key|ngx-translate"`.
+Mark the messages with `i18n="my.app.key|ngx-translate"` or even simpler (starting with Angular 4) set the message id with `i18n="@@my.app.key`.
 ```html
 <!-- ngx-translate-data.component.html -->
 <h1>Data used with ngx-translate</h1>
@@ -26,6 +26,7 @@ Mark the messages with `i18n="my.app.key|ngx-translate"`.
 <ul>
   <li i18n="appTitle|ngx-translate">Sample App Title</li>
   <li i18n="messages.example|ngx-translate">{{priority}}: A message from a service</li>
+  <li i18n="@@messages.example2">{{priority}}: Another message from a service</li>
 </ul>
 ```
 
@@ -51,7 +52,8 @@ and finally you should find a `json` file for every language (in genDir, which i
 {
     "appTitle": "Sample App Title",
     "messages": {
-        "example": "{{0}}: A message from a service"
+        "example": "{{0}}: A message from a service",
+        "example2": "{{0}}: Another message from a service"
     }
 }
 ```
