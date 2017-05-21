@@ -18,6 +18,7 @@ Description of the process to publish a new version
 * checkout master
 
 `git pull`
+
 `git checkout master`
 * publish the new version on npm
 
