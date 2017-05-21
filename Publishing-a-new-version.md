@@ -16,6 +16,7 @@ Description of the process to publish a new version
 * merge pull request 
 * wait for green travis feedback
 * checkout master
+
 `git pull`
 `git checkout master`
 * publish the new version on npm
