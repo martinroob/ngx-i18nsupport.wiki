@@ -1,0 +1,5 @@
+* [[User Informations]]
+  * [[Tutorial for using xliffmerge with angular cli]]
+  * [[xliffmerge autotranslate feature]]
+  * [[ngx translate usage]]
+* [[Development]]
