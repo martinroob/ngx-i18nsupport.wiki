@@ -13,25 +13,36 @@ The details to create an API KEY are described here: [Create an API key for your
 The auto translate feature must be enabled explicitly by setting the value `autotranslate` to `true` in the config file `xliffmerge.json`.
 
 To be allowed to use the Google Cloud Translate API service, you also need a valid *API KEY*.
-Set `apikey` in the configuration file.
- 
+There are 3 possibilities to configure:
+* Set `apikey` in the configuration file (should be avoided because of the risk to reveal it).
+* Set `apikeyfile`in the configuration file pointing to a file that contains your api key.
+* Set ENV VAR `API_KEY_FILE` pointing to a file that contains your api key.
+
+You should put your key into a file like `googleTranslateApiKey.txt`.
+Then add this file to `.gitignore` to avoid publishing it by mistake.
+Then set `apikeyfile` to point to this file.
+
 <pre>
 {
   "xliffmergeOptions": {
 ...
     "autotranslate": true,
-    "apikey": "jf8932...",
+    "apikeyfile: "/users/me/.secrets/googleTranslateApiKey.txt",
 ...
   }
 }
 </pre>
+
+Alternatively you can use the ENV VAR `API_KEY_FILE` and do not configure it in the config file:
+<pre>
+export API_KEY_FILE=/users/me/.secrets/googleTranslateApiKey.txt
+</pre>  
 If you don't want to autotranslate all your languages you can alternatively set `autotranslate` to the list of languages you want to translate:
 <pre>
 {
   "xliffmergeOptions": {
 ...
     "autotranslate": ["fr", "ru"],
-    "apikey": "jf8932...",
 ...
   }
 }
