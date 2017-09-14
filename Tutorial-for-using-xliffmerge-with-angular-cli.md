@@ -79,11 +79,9 @@ If you open it with a text editor, you will see, that it is an XML file containi
 ...
       <trans-unit id="a8f10794864e49b16224b22faaf4a86229b6c53d" datatype="html">
         <source>Meine erste I18N-Anwendung</source>
-        <target/>
       </trans-unit>
       <trans-unit id="1189e6770476cd4eef2d4462a98add152b80961e" datatype="html">
         <source>Anwendung läuft!</source>
-        <target/>
       </trans-unit>
 ...
 ```
@@ -143,7 +141,7 @@ You will now find 3 files under src/i18n
 
 If you open the files with a text editor, you will see
 * `messages.xlf` is the file Angular created for you.
-The `<target/>` elements are empty (no translation), the attribute `source-language="de"` was corrected by `xliffmerge`.
+There are no `<target>` elements (no translation), the attribute `source-language="de"` was corrected by `xliffmerge`.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
@@ -151,10 +149,9 @@ The `<target/>` elements are empty (no translation), the attribute `source-langu
     <body>
       <trans-unit id="a8f10794864e49b16224b22faaf4a86229b6c53d" datatype="html">
         <source>Meine erste I18N-Anwendung</source>
-        <target/>
 ...
 ```
-* `messages.de.xlf` contains a copy, but the `<target>` elements contain the same values as the source elements. There is an additional attribute `state="final"`.
+* `messages.de.xlf` contains a copy, but there are `<target>` elements that contain the same values as the source elements. There is an additional attribute `state="final"`.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
