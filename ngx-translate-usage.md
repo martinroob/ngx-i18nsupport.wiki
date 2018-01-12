@@ -52,8 +52,8 @@ You can do that by setting the following option in your profile:
   }
 }
 ```
-The syntax is a | separated list of strings.
-Every string specifies a descrition, that will be used for export.
+The syntax is a `|` separated list of strings.
+Every string specifies a description that will be used for export.
 The special string `@@` stand for "export messages with explicitly set IDs".
 So if you do not want to have this values, just use `"ngxTranslateExtractionPattern": "ngx-translate"`
 
