@@ -41,6 +41,22 @@ You have to activate the translate feature by adding the following line to your 
 }
 ```
 
+Note: Startin with version `0.10.0` (January 2018) you can specify what description are used for export and wether you want to export entries with explicit IDs at all.
+You can do that by setting the following option in your profile:
+```json
+{
+  "xliffmergeOptions": {
+    ...,
+    "supportNgxTranslate": true,
+    "ngxTranslateExtractionPattern": "@@|ngx-translate",
+  }
+}
+```
+The syntax is a | separated list of strings.
+Every string specifies a descrition, that will be used for export.
+The special string `@@` stand for "export messages with explicitly set IDs".
+So if you do not want to have this values, just use `"ngxTranslateExtractionPattern": "ngx-translate"`
+
 Then you can just run the normal extraction (described in the [tutorial]()):
 ```
 npm start extract-i18n
