@@ -15,10 +15,6 @@ Then you can create a new project:
 
 `cd sampleapp`
 
-`npm install ngx-i18nsupport`
-
-(The last step adds the tooling to your project, you can install it globally if yout want (`npm install -g ngx-i18nsupport`)
-
 ## Prepare the app for translations
 For this tutorial we assume, that your preferred language is not English, but something else, e.g. German.
 So you want to write your application in German and translate it to English later.
@@ -52,13 +48,14 @@ It looks like
 ## Generate a messages.xlf file
 After the initial changes are made, the application now contains some i18n marked stuff and so you can extract this stuff for translation.
 
-angular-cli has a task for this.
+angular-cli has a task `xi18n` for this.
 So you can just type
 
 `ng xi18n --output-path i18n --i18n-locale de`
 
-Instead of typing, it is better to add a script to your package.json, that does it for you.
+Instead of typing, it is better to add a script to your `package.json` that does it for you.
 Then you don't have to remember the command to type.
+
 So just add the following to your `package.json` scripts section:
 
 ```
@@ -78,9 +75,10 @@ Then you can type
 
 Some words about the parameters used in the command.
 
-`--output-path` spefifies the path (relativ to `src`), where the generated file will be saved. We prefer to have it under `src/i18n`.
+`--output-path` specifies the path (relativ to `src`) where the generated file will be saved.
+We prefer to have it under `src/i18n`.
 
-`--i18n-locale` specifies the language, that is used in the templates (the default language).
+`--i18n-locale` specifies the language that is used in the templates (the default language).
 It is supported starting with Angular 4. 
 In prior versions it is ignored and the generator always assumes your templates are written in English.
 
@@ -113,6 +111,11 @@ In the next step you have to
 * translate it.
 
 This is where `xliffmerge` comes into play.
+So let's install it first:
+
+`npm install ngx-i18nsupport`
+
+(This adds the tooling to your project, you can install it globally if yout want (`npm install -g ngx-i18nsupport`)
 
 ## Generate language specific files
 Change the script you added in the last section to your package.json (add the stuff `&& xliffmerge...`):
