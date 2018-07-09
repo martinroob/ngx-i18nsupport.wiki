@@ -1,3 +1,5 @@
+(Updated to Angular 6)
+
 This tutorial shows in a few step, how to use `xliffmerge` in an Angular App, which is generated with `angular-cli`.
 
 It shows the basic workflow for preparing an application for translation, translating it, running it, changing it, translating it again, running it again...
@@ -13,9 +15,9 @@ Then you can create a new project:
 
 `cd sampleapp`
 
-`npm install ngx-i18nsupport@latest`
+`npm install ngx-i18nsupport`
 
-(The last step adds the tooling to your project, you can install it globally if yout want (`npm install -g ngx-i18nsupport@latest`)
+(The last step adds the tooling to your project, you can install it globally if yout want (`npm install -g ngx-i18nsupport`)
 
 ## Prepare the app for translations
 For this tutorial we assume, that your preferred language is not English, but something else, e.g. German.
@@ -107,7 +109,7 @@ If you open it with a text editor, you will see, that it is an XML file containi
 ```
 
 In the next step you have to
-* create a copy of this file for every language, you want to support
+* create a copy of this file for every language you want to support.
 * translate it.
 
 This is where `xliffmerge` comes into play.
@@ -199,7 +201,7 @@ There are no `<target>` elements (no translation), the attribute `source-languag
 </xliff>
 ```
 * `messages.en.xlf` is nearly the same, but the `target-language` is set to `en` and all `<target>` elements have an attribute `state="new"`.
-This marks the fact, that you have to translate it by your own.
+This marks the fact that you have to translate it by your own.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
@@ -231,7 +233,8 @@ This marks the fact, that you have to translate it by your own.
 ## Translate your messages files
 Next you have to translate `messages.en.xlf` by yourself.
 Use a translation tool, if you want.
-At the end, you just replace the target elements with the translated version and you change the state attribute to `state="translated"`.
+E.g. have a look at [Tiny Translator](https://github.com/martinroob/tiny-translator).
+At the end you just replace the target elements with the translated version and you change the state attribute to `state="translated"`.
 
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -283,8 +286,8 @@ Run
 
 You now will see the English version of your app:
 <pre>
-<h1>My first I18N application</h1>
-<p>app works!</p>
+<h1>Welcome to app</h1>
+<h2>Here are some links to start with</h2>
 </pre>
 
 Congratulations!
@@ -295,8 +298,13 @@ In the next steps you want to add new features to your app and that includes add
 For example change `src/app/app.component.html` to
 ```html
 ...
-<h1 i18n>Meine erste I18N-Anwendung</h1>
-<p i18n>Anwendung läuft!</p>
+<div style="text-align:center">
+  <h1 i18n>
+    Willkomen zu {{ title }}!
+  </h1>
+  <img ..>
+</div>
+<h2 i18n>Hier einige Links, die den Anfang erleichtern: </h2>
 <p i18n="Beschreibung der Anwendung">Diese Anwendung ist eine reine Demonstration und hat keine wirklich nutzbare Funktion.</p>
 ...
 ```
@@ -309,16 +317,12 @@ Now extract the messages.xlf once again:
 
 There will be some warnings again:
 ```
-WARNING: master says to have source-language="en", should be "de" (your defaultLanguage)
-WARNING: changed master source-language="en" to "de"
 WARNING: merged 1 trans-units from master to "de"
 WARNING: merged 1 trans-units from master to "en"
 WARNING: please translate file "src/i18n/messages.en.xlf" to target-language="en
 ```
 
-The first 2 are already known, the generated once again destroyed your source-language setting.
-
-The next 2 warnings show you, that there are new messages merged in (only 1 here).
+The warnings show you that there are new messages merged in (only 1 here).
 
 Have a look at the newly generated xlf files (if they are under version control, you can directly look at the changes done), especially the English one:
 ```xml
