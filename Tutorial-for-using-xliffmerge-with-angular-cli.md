@@ -330,14 +330,24 @@ Have a look at the newly generated xlf files (if they are under version control,
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="de" datatype="plaintext" original="ng2.template" target-language="en">
     <body>
-      <trans-unit id="a8f10794864e49b16224b22faaf4a86229b6c53d" datatype="html">
-        <source>Meine erste I18N-Anwendung</source>
-        <target state="translated">My first I18N application</target>
-      </trans-unit>
-      <trans-unit id="1189e6770476cd4eef2d4462a98add152b80961e" datatype="html">
-        <source>Anwendung läuft!</source>
-        <target state="translated">app works!</target>
-      </trans-unit>
+   <trans-unit id="91fcc40bc784cacec7c70d5f1eee77ebc1d8d308" datatype="html">
+        <source>
+    Willkomen zu <x id="INTERPOLATION" equiv-text="{{ title }}"/>!
+  </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/app.component.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      <target state="translated">
+    Welcome to <x id="INTERPOLATION" equiv-text="{{ title }}"/>!
+  </target></trans-unit>
+      <trans-unit id="1bd7be430ac3f26a91a30d76868397fa8fea9882" datatype="html">
+        <source>Hier einige Links, die den Anfang erleichtern: </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/app.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      <target state="translated">Here are some links to start with: </target></trans-unit>
     <trans-unit id="fb74bbbdf6190dc80f48622910221fd07ae0c70d" datatype="html">
         <source>Diese Anwendung ist eine reine Demonstration und hat keine wirklich nutzbare Funktion.</source>
         <target state="new">Diese Anwendung ist eine reine Demonstration und hat keine wirklich nutzbare Funktion.</target>
@@ -348,16 +358,16 @@ Have a look at the newly generated xlf files (if they are under version control,
 ```
 
 You see
-* the old parts are just there, the already done parts of the translation are **untouched**.
+* the old parts are just there. The already done parts of the translation are **untouched**.
 * the new parts contain the German original as translation value and are marked with `state="new"`
-* the description attribute is contained as a `<note>` element. Translation tool will show it to support the translator.
+* the description attribute is contained as a `<note>` element. Translation tools will show it to support the translator.
 
 In the next step you can send the file to your translator to do the work with the new parts (or you can do that by your own). If this should take some time, you can just run the application with the partly translated file, which is better than no version at all.
 
 This is the incompletely translated versions output:
 <pre>
-<h1>My first I18N application</h1>
-<p>app works!</p>
+<h1>Welcome to app</h1>
+<h2>Here are some links to start with</h2>
 <p>Diese Anwendung ist eine reine Demonstration und hat keine wirklich nutzbare Funktion.</p>
 </pre>
 
@@ -368,7 +378,7 @@ After the translation is done, just run the new version.
 OK, you got it:
 
 <pre>
-<h1>My first I18N application</h1>
-<p>app works!</p>
+<h1>Welcome to app</h1>
+<h2>Here are some links to start with</h2>
 <p>This application is just for demonstration purposes. It really has no value.</p>
 </pre>
