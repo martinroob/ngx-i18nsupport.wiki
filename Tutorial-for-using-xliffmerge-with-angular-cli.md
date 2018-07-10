@@ -277,12 +277,31 @@ Add the following script to your `package.json`
   "scripts": {
     [...]
     "extract-i18n": ...,
-    "start-en": "ng serve --aot --i18n-file=src/i18n/messages.en.xlf --locale=en --i18n-format=xlf"
+    "start-en": "ng serve --configuration=en"
   }
   [...]
 }
 ```
-
+and add the following to your `angular.json`
+```
+.."build": {
+    "configurations": {
+..
+            "en": {
+              "aot": true,
+              "outputPath": "dist/my-project-en",
+              "i18nFile": "src/i18n/messages.en.xlf",
+              "i18nFormat": "xlf",
+              "i18nLocale": "en"
+            }
+.."serve": {
+..
+          "configurations": {
+..
+            "en": {
+              "browserTarget": "sampleapp:build:en"
+            }
+```
 Run
 
 `npm run start-en`
