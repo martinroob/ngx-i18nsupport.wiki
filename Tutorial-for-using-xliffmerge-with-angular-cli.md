@@ -237,7 +237,7 @@ This marks the fact that you have to translate it by your own.
 Next you have to translate `messages.en.xlf` by yourself.
 Use a translation tool, if you want.
 E.g. have a look at [Tiny Translator](https://github.com/martinroob/tiny-translator).
-At the end you just replace the target elements with the translated version and you change the state attribute to `state="translated"`.
+At the end you just replace the target elements with the translated version and you change the state attribute to `state="translated"` or even better to `state="final"` to mark it as fully reviewed.
 
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -252,7 +252,7 @@ At the end you just replace the target elements with the translated version and 
           <context context-type="sourcefile">app/app.component.ts</context>
           <context context-type="linenumber">3</context>
         </context-group>
-      <target state="translated">
+      <target state="final">
     Welcome to <x id="INTERPOLATION" equiv-text="{{ title }}"/>!
   </target></trans-unit>
       <trans-unit id="1bd7be430ac3f26a91a30d76868397fa8fea9882" datatype="html">
@@ -261,7 +261,7 @@ At the end you just replace the target elements with the translated version and 
           <context context-type="sourcefile">app/app.component.ts</context>
           <context context-type="linenumber">8</context>
         </context-group>
-      <target state="translated">Here are some links to start with: </target></trans-unit>
+      <target state="final">Here are some links to start with: </target></trans-unit>
     </body>
   </file>
 </xliff>
