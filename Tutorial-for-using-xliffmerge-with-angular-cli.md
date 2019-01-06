@@ -1,4 +1,5 @@
-(Updated to Angular 6)
+WORK IN PROGRESS currently updating to usage of ng add support!
+(Updated to Angular 6, 7 and schematics support)
 
 This tutorial shows in a few step, how to use `xliffmerge` in an Angular App, which is generated with `angular-cli`.
 
@@ -7,7 +8,7 @@ It shows the basic workflow for preparing an application for translation, transl
 ## Start a new project
 If you haven't done it at all, install `angular-cli` globally:
 
-`npm install -g @angular/cli`
+`npm install -g @angular/cli@latest`
 
 Then you can create a new project:
 
@@ -16,7 +17,7 @@ Then you can create a new project:
 `cd sampleapp`
 
 ## Prepare the app for translations
-For this tutorial we assume, that your preferred language is not English, but something else, e.g. German.
+For this tutorial we assume that your preferred language is not English, but something else, e.g. German.
 So you want to write your application in German and translate it to English later.
 This is not a hard requirement, of course you can use English as the default.
 I just decided to do it this way, because it is the way I do it.
@@ -45,25 +46,48 @@ It looks like this (a little bit simplified)
 <h2>Hier einige Links, die den Anfang erleichtern:</h2>
 </pre>
 
+## Add the xliffmerge tooling to your project
+There is an `ng add Schematic` to add the toling to your new project.
+Just type
+
+`ng add @ngx-i18nsupport/tooling --i18nLocale=de --languages de,en`
+
+The parameter `--i18nLocale=de` tells that you are using German as your default language ("en" is the default if you do not specify it).
+And the parameter `--languages de,en` set all the languages that you are plannint to use in the moment (of course you can add more languages later on).
+
+You will see some output like this
+```
+    added script extract-i18n to //package.json
+    added npm script to extract i18n message, run "npm run extract-i18n" for extraction
+    added script start-en to //package.json
+    added npm script to start app for language en, run "npm run start-en"
+    added build configuration en to project sampleapp
+    added build configuration for language "en" to project "sampleapp"
+    added serve configuration en to project sampleapp
+    added serve configuration for language "en" to project "sampleapp"
+    added architect builder xliffmerge to project sampleapp
+    added builder xliffmerge to project "sampleapp"
+UPDATE package.json (1647 bytes)
+UPDATE angular.json (4613 bytes)
+```
+
 ## Generate a messages.xlf file
 After the initial changes are made, the application now contains some i18n marked stuff and so you can extract this stuff for translation.
 
 angular-cli has a task `xi18n` for this.
-So you can just type
+So you could just type
 
-`ng xi18n --output-path i18n --i18n-locale de`
+`ng xi18n sampleapp --output-path i18n --i18n-locale de`
 
-Instead of typing, it is better to add a script to your `package.json` that does it for you.
-Then you don't have to remember the command to type.
-
-So just add the following to your `package.json` scripts section:
+The `ng add @ngx-i18nsupport/tooling` added a script to your `package.json` that does this for you.
+You will find the following in your `package.json` scripts section:
 
 ```
 {
   [...]
   "scripts": {
     [...]
-    "extract-i18n": "ng xi18n --output-path i18n --i18n-locale de"
+    "extract-i18n": "ng xi18n sampleapp --i18n-format xlf --output-path i18n --i18n-locale de && ng run sampleapp:xliffmerge"
   }
   [...]
 }
@@ -79,8 +103,6 @@ Some words about the parameters used in the command.
 We prefer to have it under `src/i18n`.
 
 `--i18n-locale` specifies the language that is used in the templates (the default language).
-It is supported starting with Angular 4. 
-In prior versions it is ignored and the generator always assumes your templates are written in English.
 
 After running the command you will find a newly generated file `src/i18n/messages.xlf`.
 If you open it with a text editor, you will see that it is an XML file containing some somewhat strange markup wich is defined by XLF
@@ -106,46 +128,14 @@ If you open it with a text editor, you will see that it is an XML file containin
 ...
 ```
 
-In the next step you have to
+Following the angulat i18n tutorial the next steps would be
 * create a copy of this file for every language you want to support.
 * translate it.
 
 This is where `xliffmerge` comes into play.
-So let's install it first:
-
-`npm install ngx-i18nsupport`
-
-(This adds the tooling to your project, you can install it globally if yout want (`npm install -g ngx-i18nsupport`)
+You see that after the normal call of `ng xi18n` there is a call `ng run sampleapp:xliffmerge`.
 
 ## Generate language specific files
-Change the script you added in the last section to your package.json (add the stuff `&& xliffmerge...`):
-
-```
-{
-  [...]
-  "scripts": {
-    [...]
-    "extract-i18n": "ng xi18n --output-path i18n --i18n-locale de && xliffmerge --profile xliffmerge.json de en"
-  }
-  [...]
-}
-```
-
-`xliffmerge.json` is a small configuration file.
-Create it with the following content to tell `xliffmerge` where the files are located.
-(Details about the configuration options are contained in the usage section at the home page).
-```
-{
-  "xliffmergeOptions": {
-    "srcDir": "src/i18n",
-    "genDir": "src/i18n"
-  }
-}
-```
-Now run the extraction process once again:
-
-`npm run extract-i18n`
-
 It will output some warnings:
 
 ```
