@@ -1,4 +1,3 @@
-WORK IN PROGRESS currently updating to usage of ng add support!
 (Updated to Angular 6, 7 and schematics support)
 
 This tutorial shows in a few step, how to use `xliffmerge` in an Angular App, which is generated with `angular-cli`.
@@ -53,7 +52,7 @@ Just type
 `ng add @ngx-i18nsupport/tooling --i18nLocale=de --languages de,en`
 
 The parameter `--i18nLocale=de` tells that you are using German as your default language ("en" is the default if you do not specify it).
-And the parameter `--languages de,en` set all the languages that you are plannint to use in the moment (of course you can add more languages later on).
+And the parameter `--languages de,en` sets all the languages that you are planning to use in the moment (of course you can add more languages later on).
 
 You will see some output like this
 ```
@@ -71,10 +70,14 @@ UPDATE package.json (1647 bytes)
 UPDATE angular.json (4613 bytes)
 ```
 
-## Generate a messages.xlf file
-After the initial changes are made, the application now contains some i18n marked stuff and so you can extract this stuff for translation.
+As you can see there are changes on your workspace file `angular.json` and on your `package.json`.
+There are some new scripts installed in your `package.json` to start your application using different languages and there is a new script to extract translatable parts from your application.
 
-angular-cli has a task `xi18n` for this.
+## Generate a messages.xlf file
+After the initial changes described in the previous chapter your application now contains some i18n marked stuff.
+So now you can extract this stuff for translation.
+
+angular-cli has a build in task `xi18n` for this.
 So you could just type
 
 `ng xi18n sampleapp --output-path i18n --i18n-locale de`
@@ -102,7 +105,7 @@ Some words about the parameters used in the command.
 `--output-path` specifies the path (relativ to `src`) where the generated file will be saved.
 We prefer to have it under `src/i18n`.
 
-`--i18n-locale` specifies the language that is used in the templates (the default language).
+`--i18n-locale` specifies the language that is used in the templates (the default language, German in this tutorial).
 
 After running the command you will find a newly generated file `src/i18n/messages.xlf`.
 If you open it with a text editor, you will see that it is an XML file containing some somewhat strange markup wich is defined by XLF
@@ -128,29 +131,54 @@ If you open it with a text editor, you will see that it is an XML file containin
 ...
 ```
 
-Following the angulat i18n tutorial the next steps would be
+Following the angular i18n tutorial the next steps would be to
 * create a copy of this file for every language you want to support.
 * translate it.
 
 This is where `xliffmerge` comes into play.
-You see that after the normal call of `ng xi18n` there is a call `ng run sampleapp:xliffmerge`.
+If you have a look at the generated script, you see that after the normal call of `ng xi18n` there is a following call `ng run sampleapp:xliffmerge`.
 
-## Generate language specific files
-It will output some warnings:
+`ng run` is an angular-cli command to run a specific builder (called architect target in cli terminology).
+This builder is added to the workspace definition file `angular.json`.
+In the section `architect` in this file you will find something like this:
+```
+        "xliffmerge": {
+          "builder": "@ngx-i18nsupport/tooling:xliffmerge",
+          "options": {
+            "xliffmergeOptions": {
+              "i18nFormat": "xlf",
+              "srcDir": "src/i18n",
+              "genDir": "src/i18n",
+              "defaultLanguage": "de",
+              "languages": [
+                "de",
+                "en"
+              ]
+            }
+          }
+        }
+```
+This is the builder definition.
+In the options section you find some configuration options and the languages used.
+What options are available is discussed in detail in the [usage section](https://github.com/martinroob/ngx-i18nsupport/tree/master/projects/xliffmerge#usage).
+
+## Generating language specific files
+After running `npm run extract-i18n` you will see some warnings:
 
 ```
 WARNING: please translate file "src/i18n/messages.en.xlf" to target-language="en
 ```
 
+In addition to the `ng xi18n` command the xliffmerge architect target has generated a file for your target language "en".
 The warning tells you that you have to translate the English file.
 
 You will now find 3 files under src/i18n
 
-1. `messages.xlf` the master file containing all the messages found in your app.
+1. `messages.xlf`: The master file containing all the messages found in your app.
 
-2. `messages.de.xlf` the German version.
+2. `messages.de.xlf`: The German version.
 
-3. `messages.en.xlf` the (up to now untranslated) English version.
+3. `messages.en.xlf`: The (up to now untranslated) English version.
 
 If you open the files with a text editor, you will see
 * `messages.xlf` is the file Angular created for you.
@@ -260,7 +288,7 @@ At the end you just replace the target elements with the translated version and 
 Do not forget to put the translated files under configuration management, they should all be considered as source files.
  
 ## Run your English version of the app
-Add the following script to your `package.json`
+There already is a start script added to your `package.json`
 ```
 {
   [...]
@@ -272,14 +300,14 @@ Add the following script to your `package.json`
   [...]
 }
 ```
-and add the following to your `angular.json`
+and there also is a configuration change in your `angular.json`
 ```
 .."build": {
     "configurations": {
 ..
             "en": {
               "aot": true,
-              "outputPath": "dist/my-project-en",
+              "outputPath": "dist/sampleapp-en",
               "i18nFile": "src/i18n/messages.en.xlf",
               "i18nFormat": "xlf",
               "i18nLocale": "en"
